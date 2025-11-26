@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+
+List<String> colors = ["red", "blue", "green"];
+List<Widget> getcolors() {
+  List<Widget> widgets = [];
+  for (var color in colors) {
+    widgets.add(Text(color,style: TextStyle(color: Colors.green),));
+  }
+  return widgets;
+}
+
+void main() {
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(10),
+          child: ListView(
+            children: [
+              Label("Method 1: Loop in Array", bold: true),
+              // TODO
+              for (var i=0; i < colors.length; i++) Text(colors[i],style: TextStyle(color: Colors.red),),
+              Label("Method 2: Map", bold: true),
+              // TODO
+              ...colors.map((color) => Text(color,style: TextStyle(color: Colors.blue),)),
+              Label("Method 23: Dedicated Function", bold: true),
+              // TODO
+              ...getcolors(),
+              
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class Label extends StatelessWidget {
+  const Label(this.text, {super.key, this.bold = false});
+
+  final bool bold;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontWeight: (bold ? FontWeight.bold : FontWeight.normal),
+      ),
+    );
+  }
+}
