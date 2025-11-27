@@ -18,11 +18,6 @@ class _TemperatureScreenState extends State<TemperatureScreen> {
   }
 
   @override
-  void dispose() {
-    _celsiusController.dispose();
-    super.dispose();
-  }
-
   void _convertTemperature(String value) {
     setState(() {
       if (value.isEmpty) {

@@ -23,9 +23,11 @@ class ProfileApp extends StatelessWidget {
       body: ListView(
         children: [
           const SizedBox(height: 40),
-          CircleAvatar(
-            radius: 60,
-            backgroundImage: AssetImage(profileData.avatarUrl),
+          Center(
+            child: CircleAvatar(
+              radius: 60,
+              backgroundImage: AssetImage(profileData.avatarUrl),
+            ),
           ),
           const SizedBox(height: 20),
           Text(

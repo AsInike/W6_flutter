@@ -20,13 +20,6 @@ class _TemperatureAppState extends State<TemperatureApp> {
       isWelcomeScreen = false;
     });
   }
-
-  void goBackToWelcome() {
-    setState(() {
-      isWelcomeScreen = true;
-    });
-  }
-  
   @override
   Widget build(context) {
     return MaterialApp(
